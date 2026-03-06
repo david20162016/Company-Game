@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silicon Empire | Corporate Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;400;600;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="init-overlay" class="init-overlay shadow-xl">
+        <div class="init-card glass-morphism">
+            <h1>Launch Your <span>Empire</span></h1>
+            <p class="text-dim">Configure your corporate identity to begin.</p>
+
+            <form id="init-form">
+                <div class="form-group">
+                    <label>Owner Name</label>
+                    <input type="text" id="player-name-input" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" id="company-name-input" placeholder="e.g. Neo-Cybernetics" required>
+                </div>
+                <div class="form-group">
+                    <label>Factory Type</label>
+                    <select id="factory-type-input" required>
+                        <option value="Toy">Toy Factory</option>
+                        <option value="Car">Car Factory</option>
+                        <option value="Book">Book Factory</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Corporate Logo</label>
+                    <div class="logo-selector" id="logo-selector">
+                        <div class="logo-option selected" data-logo="⚡"><span>⚡</span></div>
+                        <div class="logo-option" data-logo="💎"><span>💎</span></div>
+                        <div class="logo-option" data-logo="🌐"><span>🌐</span></div>
+                        <div class="logo-option" data-logo="🚀"><span>🚀</span></div>
+                    </div>
+                </div>
+                <button type="submit" class="action-btn">Launch Company</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="glass-container" id="main-game" style="display:none;">
+        <header>
+            <div class="logo"><span id="company-logo-display">⚡</span> SILICON <span>EMPIRE</span></div>
+            <div class="company-sub-info">
+                <span id="display-company-name">Startup Inc.</span> | <span id="display-factory-type">Industry</span> |
+                Owned by <span id="display-owner-name">Founder</span>
+            </div>
+            <div class="top-stats">
+                <div class="stat-item">
+                    <span class="label">Capital</span>
+                    <span class="value" id="capital">$0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Reputation</span>
+                    <span class="value" id="reputation">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <nav class="sidebar">
+                <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="nav-btn" data-tab="office">Office & Staff</button>
+                <button class="nav-btn" data-tab="products">Designs & Stock</button>
+                <button class="nav-btn" data-tab="stock">Stock Market</button>
+                <button class="nav-btn" data-tab="shipping">Global Shipping</button>
+            </nav>
+
+            <section class="content-area">
+                <div id="dashboard-tab" class="tab-content active">
+                    <div id="notification-area" class="notification-area"></div>
+                    <div class="card-grid">
+                        <div class="card summary-card">
+                            <h3>Company Overview</h3>
+                            <p id="company-name">Startup Inc.</p>
+                            <div class="metric">
+                                <span>Maintenance Cost:</span>
+                                <span id="burn-rate" class="negative">-$500</span>
+                            </div>
+                            <div class="metric" style="display:none">
+                                <span>Passive Revenue:</span>
+                                <span id="revenue" class="positive">+$0</span>
+                            </div>
+                        </div>
+                        <div class="card interaction-card">
+                            <h3>Development</h3>
+                            <button id="dev-button" class="action-btn">Brainstorm Design</button>
+                            <div class="progress-bar-container">
+                                <div id="dev-progress" class="progress-bar"></div>
+                            </div>
+                            <div id="item-dev-timer" class="text-dim"
+                                style="font-size: 11px; margin-top: 5px; text-align: center;">Hire Item Developers</div>
+                        </div>
+                        <div class="card interaction-card">
+                            <h3>Machinery Status</h3>
+                            <div class="metric">
+                                <span>Condition:</span>
+                                <span id="machinery-health">100%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div id="machinery-bar" class="progress-bar"
+                                    style="width: 100%; background: var(--positive);"></div>
+                            </div>
+                            <button id="fix-machinery-btn" class="action-btn"
+                                style="margin-top: 15px; background: var(--text-dim);" disabled>Order
+                                Maintenance</button>
+                            <p id="maint-notice" class="text-dim" style="font-size: 10px; margin-top: 5px;">Requires
+                                Machinery Maintenance staff.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="office-tab" class="tab-content" style="display:none;">
+                    <div class="card-grid">
+                        <div class="card">
+                            <h3>Recruitment</h3>
+                            <div id="recruit-list">
+                                <button class="action-btn" onclick="hireEmployee('Manager', 8000)">Hire Manager
+                                    ($8k/mo)</button>
+                                <button class="action-btn" style="margin-top:10px"
+                                    onclick="hireEmployee('Makers', 2500)">Hire Makers ($2.5k/mo)</button>
+                                <button class="action-btn" style="margin-top:10px"
+                                    onclick="hireEmployee('Item Developers', 5000)">Hire Item Developers
+                                    ($5k/mo)</button>
+                                <button class="action-btn" style="margin-top:10px"
+                                    onclick="hireEmployee('Machinery Maintenance', 3500)">Hire Machinery Maint
+                                    ($3.5k/mo)</button>
+                                <button class="action-btn" style="margin-top:10px"
+                                    onclick="hireEmployee('Ad Group', 4500)">Hire Ad Group ($4.5k/mo)</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3>Your Team</h3>
+                            <ul id="team-list" class="list-style-none">
+                                <li class="text-dim">No employees yet.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="products-tab" class="tab-content" style="display:none;">
+                    <div class="card-grid">
+                        <div class="card">
+                            <h3>Product Designs</h3>
+                            <div id="project-list">
+                                <p class="text-dim">Develop designs to start production.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3>Factory Inventory</h3>
+                            <div id="inventory-list">
+                                <p class="text-dim">Makers will produce stock for active designs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="shipping-tab" class="tab-content" style="display:none;">
+                    <div class="card-grid">
+                        <div class="card">
+                            <h3>Outbound Shipping</h3>
+                            <p class="text-dim" style="margin-bottom: 20px;">Select a country to fulfill orders.</p>
+                            <div id="country-list" class="country-grid">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                        <div id="shipping-order-card" class="card" style="display:none;">
+                            <h3>Current Order</h3>
+                            <div id="order-details">
+                                <p id="order-country-name" style="font-weight:900; color:var(--accent)"></p>
+                                <div class="metric">
+                                    <span>Price Multiplier:</span>
+                                    <span id="order-price-multi">1.0x</span>
+                                </div>
+                                <div class="metric">
+                                    <span>Stock Required:</span>
+                                    <span id="order-stock-req">0 items</span>
+                                </div>
+                                <select id="shipping-product-select" class="form-group"
+                                    style="margin-top:20px; background:var(--glass-border); border:1px solid var(--glass-border); color:white; width:100%; border-radius:8px; padding:8px;">
+                                    <option value="">Select Product to Ship</option>
+                                </select>
+                                <button id="ship-items-btn" class="action-btn" style="margin-top: 15px;">Ship
+                                    Cargo</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div id="game-date">January, Year 1</div>
+            <div id="game-status">Company founded.</div>
+        </footer>
+    </div>
+
+    <div id="manager-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h2 id="modal-title">Manager Suggestion</h2>
+            <p id="modal-desc" class="text-dim" style="margin: 20px 0;"></p>
+            <div class="modal-actions">
+                <button id="modal-decline" class="action-btn btn-secondary">Decline</button>
+                <button id="modal-approve" class="action-btn">Approve Design</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="shipping-modal" class="modal-overlay">
+        <div class="modal-card" style="max-width: 500px;">
+            <h2 id="ship-product-title">Ship Product</h2>
+            <p id="ship-product-stock" class="text-dim" style="margin: 10px 0;"></p>
+
+            <div id="ship-country-list" class="country-grid" style="margin-top:20px; text-align: left;">
+                <!-- Populated via JS -->
+            </div>
+
+            <div class="modal-actions">
+                <button onclick="closeShippingModal()" class="action-btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+# Implementation Plan - Silicon Empire (Company Tycoon)
+
+Developing a premium corporate simulation game where players start a tech company and scale it into a global empire.
+
+## User Review Required
+
+> [!IMPORTANT]
+> The game will be entirely browser-based (HTML/CSS/JS) and use `localStorage` for persistence.
+> The aesthetic will be "Premium Tech" - using dark mode, glassmorphism, and smooth CSS transitions.
+
+## Proposed Changes
+
+### Core System
+- **State Management**: Using a single `gameState` object to track Capital, Reputation, Employees, and Products.
+- **Game Loop**: A `setInterval` based loop for passive income and progress updates.
+
+### UI Components
+#### [NEW] [index.html](file:///C:/Users/david/.gemini/antigravity/scratch/company-tycoon/index.html)
+- Main dashboard showing stats.
+- Navigation for Office, Staff, Products, and Market.
+
+#### [NEW] [style.css](file:///C:/Users/david/.gemini/antigravity/scratch/company-tycoon/style.css)
+- Custom design system with glassmorphism variables.
+- Responsive layout.
+
+#### [NEW] [game.js](file:///C:/Users/david/.gemini/antigravity/scratch/company-tycoon/game.js)
+- Game logic, event listeners, and storage sync.
+
+## Verification Plan
+
+### Automated Tests
+- Verification of income calculation logic.
+- Persistence check (save/load).
+
+### Manual Verification
+- Visual check of the dashboard layout.
+- Testing the hiring and product development flows.
